@@ -1,12 +1,25 @@
-/**
- * Nomor WhatsApp Layanan Mustahik BAZNAS Provinsi Sumatera Utara.
- * Dapat diubah melalui environment variable NEXT_PUBLIC_ADMIN_WA_NUMBER (format 628xxxxxxxxxx).
- */
-export const ADMIN_WA_NUMBER =
-  process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER?.replace(/\D/g, "") ||
-  "628116123456";
+function normalizeWaNumber(raw: string | undefined, fallback: string): string {
+  const digits = (raw ?? "").replace(/\D/g, "");
+  if (!digits) return fallback;
+  if (digits.startsWith("0")) return `62${digits.slice(1)}`;
+  if (digits.startsWith("62")) return digits;
+  return `62${digits}`;
+}
 
-export const ADMIN_WA_DISPLAY = process.env.NEXT_PUBLIC_ADMIN_WA_DISPLAY || "0811-6123-456";
+export const ADMIN_WA_NUMBER = normalizeWaNumber(
+  process.env.NEXT_PUBLIC_ADMIN_WA_NUMBER,
+  "628116123456"
+);
+
+export const ADMIN_WA_DISPLAY =
+  process.env.NEXT_PUBLIC_ADMIN_WA_DISPLAY || "0811-6123-456";
+
+export const OFFICE_ADDRESS =
+  process.env.NEXT_PUBLIC_OFFICE_ADDRESS ||
+  "Kantor BAZNAS Prov. Sumatera Utara, Kota Medan";
+
+export const OFFICE_HOURS =
+  process.env.NEXT_PUBLIC_OFFICE_HOURS || "Senin – Jumat, 08.30 – 16.00 WIB";
 
 export function getAdminWaLink(customMessage?: string): string {
   const defaultMsg =

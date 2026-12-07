@@ -5,10 +5,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  ClipboardList,
   GraduationCap,
   HeartPulse,
   Home,
-  Sparkles,
+  Landmark,
   Store,
 } from "lucide-react";
 import type { ProgramWithChecklists } from "@/lib/queries/public";
@@ -18,7 +19,7 @@ const PROGRAM_ICONS: Record<string, React.ReactNode> = {
   SEHAT: <HeartPulse className="h-5 w-5" />,
   MAKMUR: <Store className="h-5 w-5" />,
   PEDULI: <Home className="h-5 w-5" />,
-  TAQWA: <Sparkles className="h-5 w-5" />,
+  TAQWA: <Landmark className="h-5 w-5" />,
 };
 
 export function ProgramsShowcase({
@@ -65,7 +66,7 @@ export function ProgramsShowcase({
                     : "bg-[#EAF2E3] text-[#0A4627]"
                 }`}
               >
-                {PROGRAM_ICONS[prog.code] ?? <Sparkles className="h-5 w-5" />}
+                {PROGRAM_ICONS[prog.code] ?? <ClipboardList className="h-5 w-5" />}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold truncate">{prog.name}</p>
