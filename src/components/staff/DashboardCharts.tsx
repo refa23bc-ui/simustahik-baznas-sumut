@@ -25,93 +25,70 @@ export function DashboardCharts({ stats }: { stats: DashboardStats }) {
   const circumference = 2 * Math.PI * radius;
 
   return (
-    <div className="space-y-5">
-      {/* Top Grid: 2x2 KPI Cards + Soft Mint 5-Pilar Panel */}
-      <div className="grid gap-5 xl:grid-cols-12">
-        <div className="grid gap-4 sm:grid-cols-2 xl:col-span-7">
-          {/* Featured KPI Card (#0A4627) */}
-          <div className="rounded-2xl bg-[#0A4627] p-5 text-white shadow-sm flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
-                <Banknote className="h-5 w-5 text-emerald-200" />
-              </div>
-              <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-xs font-bold text-white">
-                {stats.approvedOrDisbursed} Disetujui
-              </span>
-            </div>
-            <div className="mt-4">
-              <p className="text-xs font-medium text-emerald-100">
-                Total Nominal Penyaluran
-              </p>
-              <p className="mt-1 font-mono text-2xl font-bold tracking-tight tabular-nums">
-                {formatCurrency(stats.totalDisbursedAmount)}
-              </p>
-            </div>
+    <div className="space-y-6">
+      {/* Top Row: 4 KPI Cards (3 Putih + 1 Highlight Hijau #0A4627) */}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Card className="p-5 flex items-center justify-between gap-4">
+          <div>
+            <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
+              {stats.totalApplications}
+            </p>
+            <p className="mt-1 text-xs font-medium text-slate-500">
+              Total Pengajuan
+            </p>
           </div>
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF2E3] text-[#0A4627]">
+            <FileStack className="h-5 w-5" />
+          </div>
+        </Card>
 
-          {/* KPI 2 */}
-          <Card className="p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                <FileStack className="h-5 w-5" />
-              </div>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                Semua Pilar
-              </span>
-            </div>
-            <div className="mt-4">
-              <p className="text-xs font-medium text-slate-500">
-                Total Pengajuan Masuk
-              </p>
-              <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                {stats.totalApplications}
-              </p>
-            </div>
-          </Card>
+        <Card className="p-5 flex items-center justify-between gap-4">
+          <div>
+            <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
+              {stats.waitingDocs}
+            </p>
+            <p className="mt-1 text-xs font-medium text-slate-500">
+              Menunggu Berkas
+            </p>
+          </div>
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+            <Clock className="h-5 w-5" />
+          </div>
+        </Card>
 
-          {/* KPI 3 */}
-          <Card className="p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-                <Clock className="h-5 w-5" />
-              </div>
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
-                Antrean Loket
-              </span>
-            </div>
-            <div className="mt-4">
-              <p className="text-xs font-medium text-slate-500">
-                Menunggu Berkas Fisik
-              </p>
-              <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                {stats.waitingDocs}
-              </p>
-            </div>
-          </Card>
+        <Card className="p-5 flex items-center justify-between gap-4">
+          <div>
+            <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
+              {stats.inSurveyOrVerified}
+            </p>
+            <p className="mt-1 text-xs font-medium text-slate-500">
+              Verifikasi &amp; Survei
+            </p>
+          </div>
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF2E3] text-[#65A30D]">
+            <ClipboardCheck className="h-5 w-5" />
+          </div>
+        </Card>
 
-          {/* KPI 4 */}
-          <Card className="p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-[#0A4627]">
-                <ClipboardCheck className="h-5 w-5" />
-              </div>
-              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-800">
-                Aktif
-              </span>
-            </div>
-            <div className="mt-4">
-              <p className="text-xs font-medium text-slate-500">
-                Verifikasi & Survei Lapangan
-              </p>
-              <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                {stats.inSurveyOrVerified}
-              </p>
-            </div>
-          </Card>
+        <div className="rounded-2xl bg-[#0A4627] p-5 text-white shadow-sm flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="font-mono text-xl font-bold tracking-tight tabular-nums truncate">
+              {formatCurrency(stats.totalDisbursedAmount)}
+            </p>
+            <p className="mt-1 text-xs font-medium text-emerald-100">
+              Total Penyaluran ({stats.approvedOrDisbursed})
+            </p>
+          </div>
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+            <Banknote className="h-5 w-5" />
+          </div>
         </div>
+      </div>
 
-        {/* Soft Mint Gradient Panel: Distribusi 5 Pilar */}
-        <div className="xl:col-span-5 rounded-2xl border border-emerald-200/70 mint-panel-gradient p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+      {/* Distribusi 5 Pilar + Trend + Sebaran Wilayah */}
+      <div className="grid gap-5 xl:grid-cols-12">
+        {/* Soft Mint Panel: Distribusi 5 Pilar */}
+        <div className="xl:col-span-4 rounded-2xl border border-emerald-200/70 mint-panel-gradient p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
           <div>
             <h3 className="text-base font-bold text-slate-900">
               Distribusi 5 Pilar Program
@@ -180,11 +157,7 @@ export function DashboardCharts({ stats }: { stats: DashboardStats }) {
             })}
           </div>
         </div>
-      </div>
-
-      {/* Middle Grid: Tren Bulanan + Sebaran Kab/Kota */}
-      <div className="grid gap-5 xl:grid-cols-12">
-        <Card className="xl:col-span-7">
+        <Card className="xl:col-span-4">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle>Tren Pengajuan vs Disetujui</CardTitle>
@@ -241,7 +214,7 @@ export function DashboardCharts({ stats }: { stats: DashboardStats }) {
           </CardContent>
         </Card>
 
-        <Card className="xl:col-span-5">
+        <Card className="xl:col-span-4">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[#0A4627]" />
