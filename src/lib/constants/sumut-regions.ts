@@ -1,0 +1,40 @@
+/**
+ * 33 Kabupaten/Kota resmi di Provinsi Sumatera Utara (25 Kabupaten, 8 Kota).
+ */
+export const SUMUT_REGENCIES = [
+  "Kabupaten Asahan",
+  "Kabupaten Batu Bara",
+  "Kabupaten Dairi",
+  "Kabupaten Deli Serdang",
+  "Kabupaten Humbang Hasundutan",
+  "Kabupaten Karo",
+  "Kabupaten Labuhanbatu",
+  "Kabupaten Labuhanbatu Selatan",
+  "Kabupaten Labuhanbatu Utara",
+  "Kabupaten Langkat",
+  "Kabupaten Mandailing Natal",
+  "Kabupaten Nias",
+  "Kabupaten Nias Barat",
+  "Kabupaten Nias Selatan",
+  "Kabupaten Nias Utara",
+  "Kabupaten Padang Lawas",
+  "Kabupaten Padang Lawas Utara",
+  "Kabupaten Pakpak Bharat",
+  "Kabupaten Samosir",
+  "Kabupaten Serdang Bedagai",
+  "Kabupaten Simalungun",
+  "Kabupaten Tapanuli Selatan",
+  "Kabupaten Tapanuli Tengah",
+  "Kabupaten Tapanuli Utara",
+  "Kabupaten Toba",
+  "Kota Binjai",
+  "Kota Gunungsitoli",
+  "Kota Medan",
+  "Kota Padangsidimpuan",
+  "Kota Pematangsiantar",
+  "Kota Sibolga",
+  "Kota Tanjungbalai",
+  "Kota Tebing Tinggi",
+] as const;
+
+export type SumutRegency = (typeof SUMUT_REGENCIES)[number];
